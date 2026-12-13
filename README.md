@@ -16,11 +16,11 @@ failure is never silent.
 
 ## Landing zone mode
 
-`terraform/lz` runs this runbook as a standing control in the security account of the
+`terraform/lz` runs this runbook as a standing control in the forensics account of the
 [aws-landing-zone](https://github.com/jordann6/aws-landing-zone) organization instead of a
 standalone demo. Each Step Functions step gets its own narrow role in the target account
 (`/forensics/` path), GuardDuty findings reach the runbook over a cross-account bus, and
-the evidence bucket and KMS key live in the security account.
+the evidence bucket and KMS key live in the forensics account, apart from the security account that detects.
 
 Proven live on 2026-10-06 in the landing zone: a sample GuardDuty finding started an
 execution, and a drill isolated a prod instance (quarantine security group, tags, a

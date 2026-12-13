@@ -1,4 +1,4 @@
-# The forensics runbook as a landing zone control. It runs in the security
+# The forensics runbook as a landing zone control. It runs in the forensics
 # account, starts from the LZ's security-findings topic, and acts on a workload
 # account only through that account's per-step target roles. The pipeline holds
 # no EC2 or IAM permissions of its own in any workload account.

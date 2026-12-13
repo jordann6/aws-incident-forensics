@@ -13,12 +13,12 @@ variable "name" {
 }
 
 variable "deploy_role_arn" {
-  description = "Security-account role Terraform deploys through"
+  description = "Forensics-account role Terraform deploys through (the evidence and analysis account, split from security in landing zone ADR-0011)"
   type        = string
 
   validation {
     condition     = can(regex("^arn:aws:iam::[0-9]{12}:role/OrganizationAccountAccessRole$", var.deploy_role_arn))
-    error_message = "Expected the security account's OrganizationAccountAccessRole."
+    error_message = "Expected the forensics account's OrganizationAccountAccessRole."
   }
 }
 

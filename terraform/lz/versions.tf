@@ -21,8 +21,9 @@ terraform {
   }
 }
 
-# Deploys into the landing zone's security account (the GuardDuty and Security
-# Hub delegated admin), through the role exported from the LZ incident/ root.
+# Deploys into the landing zone's forensics account (evidence and analysis, kept
+# apart from the security account that detects), through the role exported from
+# the LZ incident/ root.
 provider "aws" {
   region = var.region
 

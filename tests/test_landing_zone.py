@@ -74,6 +74,23 @@ def test_starter_runs_only_guardduty_instance_findings():
     assert len(call["name"]) <= 80 and "/" not in call["name"] and ":" not in call["name"]
 
 
+def test_starter_accepts_access_key_findings_that_name_an_instance():
+    starter = _load("start_from_sns")
+    starter.sfn = _Sfn()
+    exfil = {"detail-type": "GuardDuty Finding",
+             "detail": {"id": "exfil1", "resource": {
+                 "resourceType": "AccessKey",
+                 "instanceDetails": {"instanceId": "i-0123456789abcdef0"}}}}
+    user_key = {"detail-type": "GuardDuty Finding",
+                "detail": {"id": "user1", "resource": {
+                    "resourceType": "AccessKey",
+                    "accessKeyDetails": {"userType": "IAMUser"}}}}
+    result = starter.handler({"Records": [_record(exfil), _record(user_key)]}, None)
+    assert len(result["started"]) == 1
+    assert len(result["skipped"]) == 1
+    assert json.loads(starter.sfn.calls[0]["input"]) == exfil
+
+
 class _Ec2:
     def __init__(self, groups):
         self.groups = groups
